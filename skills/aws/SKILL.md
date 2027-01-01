@@ -11,6 +11,16 @@ metadata:
 
 Production Amazon Web Services workload architecture combining separated ECS task/execution IAM roles, deployment circuit breakers with auto-rollback, Secrets Manager injection, private subnets, and autoscaling.
 
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-aws.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/aws/scripts/check-aws.mjs --json || node "$HOME/.agents/skills/aws/scripts/check-aws.mjs" --json || node "%USERPROFILE%/.agents/skills/aws/scripts/check-aws.mjs" --json || node .claude/skills/aws/scripts/check-aws.mjs --json || node .cursor/skills/aws/scripts/check-aws.mjs --json
+```
+
+*(Resolves both project-local installs at `.agents/skills/aws/scripts/check-aws.mjs`, `.claude/skills/aws/scripts/check-aws.mjs`, `.cursor/skills/aws/scripts/check-aws.mjs` and global `-g` installs at `~/.agents/skills/aws/`.)*
+
 ## When to Use
 
 Apply this skill when working on tasks involving:
@@ -19,16 +29,6 @@ Apply this skill when working on tasks involving:
 - Separating ECS Task Execution IAM roles from application Task Roles scoped to exact resource ARNs
 - Configuring automatic rollback circuit breakers, Secrets Manager env injection, and CloudWatch log retention
 - Eliminating wildcard IAM policies (`Action: '*'`, `Resource: '*'`), public container IPs, and long-lived IAM user keys
-
-## Workspace & Compiler Baseline Check (Step 1)
-
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-aws.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
-
-```console
-node .agents/skills/aws/scripts/check-aws.mjs --json || node .claude/skills/aws/scripts/check-aws.mjs --json || node .cursor/skills/aws/scripts/check-aws.mjs --json
-```
-
-*(Automatically resolves whether the skill is installed at `.agents/skills/aws/scripts/check-aws.mjs`, `.claude/skills/aws/scripts/check-aws.mjs`, or `.cursor/skills/aws/scripts/check-aws.mjs`.)*
 
 ## Architecture & Implementation Rules
 

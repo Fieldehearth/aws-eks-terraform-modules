@@ -11,6 +11,16 @@ metadata:
 
 Production container image engineering using BuildKit multi-stage Dockerfiles, digest-pinned base images, deterministic layer caching, credential mounts, non-root distroless runtimes, and `.dockerignore` hygiene.
 
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-docker.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/docker/scripts/check-docker.mjs --json || node "$HOME/.agents/skills/docker/scripts/check-docker.mjs" --json || node "%USERPROFILE%/.agents/skills/docker/scripts/check-docker.mjs" --json || node .claude/skills/docker/scripts/check-docker.mjs --json || node .cursor/skills/docker/scripts/check-docker.mjs --json
+```
+
+*(Resolves both project-local installs at `.agents/skills/docker/scripts/check-docker.mjs`, `.claude/skills/docker/scripts/check-docker.mjs`, `.cursor/skills/docker/scripts/check-docker.mjs` and global `-g` installs at `~/.agents/skills/docker/`.)*
+
 ## When to Use
 
 Apply this skill when working on tasks involving:
@@ -19,16 +29,6 @@ Apply this skill when working on tasks involving:
 - Eliminating root execution, compilers, shells, and leaked build secrets from runtime container images
 - Accelerating container build times with BuildKit `--mount=type=cache`, ordered dependency layers, and `.dockerignore`
 - Troubleshooting signal handling (`PID 1` SIGTERM forwarding), image bloat, and OCI health checks
-
-## Workspace & Compiler Baseline Check (Step 1)
-
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-docker.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
-
-```console
-node .agents/skills/docker/scripts/check-docker.mjs --json || node .claude/skills/docker/scripts/check-docker.mjs --json || node .cursor/skills/docker/scripts/check-docker.mjs --json
-```
-
-*(Automatically resolves whether the skill is installed at `.agents/skills/docker/scripts/check-docker.mjs`, `.claude/skills/docker/scripts/check-docker.mjs`, or `.cursor/skills/docker/scripts/check-docker.mjs`.)*
 
 ## Architecture & Implementation Rules
 

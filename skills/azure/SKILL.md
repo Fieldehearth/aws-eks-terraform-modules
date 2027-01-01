@@ -11,6 +11,16 @@ metadata:
 
 Production Microsoft Azure infrastructure engineering using modular Bicep templates, user-assigned Managed Identities, Key Vault RBAC secrets references, private VNet integration, and zone-redundant workloads.
 
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-azure.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/azure/scripts/check-azure.mjs --json || node "$HOME/.agents/skills/azure/scripts/check-azure.mjs" --json || node "%USERPROFILE%/.agents/skills/azure/scripts/check-azure.mjs" --json || node .claude/skills/azure/scripts/check-azure.mjs --json || node .cursor/skills/azure/scripts/check-azure.mjs --json
+```
+
+*(Resolves both project-local installs at `.agents/skills/azure/scripts/check-azure.mjs`, `.claude/skills/azure/scripts/check-azure.mjs`, `.cursor/skills/azure/scripts/check-azure.mjs` and global `-g` installs at `~/.agents/skills/azure/`.)*
+
 ## When to Use
 
 Apply this skill when working on tasks involving:
@@ -19,16 +29,6 @@ Apply this skill when working on tasks involving:
 - Eliminating connection strings and service principal keys via Entra User-Assigned Managed Identities and Azure RBAC
 - Configuring Azure Container Apps or AKS environments with Log Analytics diagnostics, autoscaling, and zone redundancy
 - Enforcing Azure Policy guardrails, diagnostic log retention, and Key Vault soft-delete and purge protection
-
-## Workspace & Compiler Baseline Check (Step 1)
-
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-azure.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
-
-```console
-node .agents/skills/azure/scripts/check-azure.mjs --json || node .claude/skills/azure/scripts/check-azure.mjs --json || node .cursor/skills/azure/scripts/check-azure.mjs --json
-```
-
-*(Automatically resolves whether the skill is installed at `.agents/skills/azure/scripts/check-azure.mjs`, `.claude/skills/azure/scripts/check-azure.mjs`, or `.cursor/skills/azure/scripts/check-azure.mjs`.)*
 
 ## Architecture & Implementation Rules
 

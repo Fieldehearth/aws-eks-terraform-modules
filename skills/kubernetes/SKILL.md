@@ -11,6 +11,16 @@ metadata:
 
 Production Kubernetes workload engineering enforcing Restricted Pod Security Standards, immutable image digests, topology spread, graceful SIGTERM drainage, PodDisruptionBudgets, and default-deny NetworkPolicies.
 
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-kubernetes.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/kubernetes/scripts/check-kubernetes.mjs --json || node "$HOME/.agents/skills/kubernetes/scripts/check-kubernetes.mjs" --json || node "%USERPROFILE%/.agents/skills/kubernetes/scripts/check-kubernetes.mjs" --json || node .claude/skills/kubernetes/scripts/check-kubernetes.mjs --json || node .cursor/skills/kubernetes/scripts/check-kubernetes.mjs --json
+```
+
+*(Resolves both project-local installs at `.agents/skills/kubernetes/scripts/check-kubernetes.mjs`, `.claude/skills/kubernetes/scripts/check-kubernetes.mjs`, `.cursor/skills/kubernetes/scripts/check-kubernetes.mjs` and global `-g` installs at `~/.agents/skills/kubernetes/`.)*
+
 ## When to Use
 
 Apply this skill when working on tasks involving:
@@ -19,16 +29,6 @@ Apply this skill when working on tasks involving:
 - Enforcing Pod Security Standards (`restricted`) with non-root UIDs, read-only root filesystems, and dropped Linux capabilities
 - Eliminating rolling-update traffic drops via `startupProbe`/`readinessProbe`, `preStop` hooks, and `terminationGracePeriodSeconds`
 - Debugging pod scheduling, OOMKills, CrashLoopBackOff, and east-west zero-trust network segmentation
-
-## Workspace & Compiler Baseline Check (Step 1)
-
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-kubernetes.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
-
-```console
-node .agents/skills/kubernetes/scripts/check-kubernetes.mjs --json || node .claude/skills/kubernetes/scripts/check-kubernetes.mjs --json || node .cursor/skills/kubernetes/scripts/check-kubernetes.mjs --json
-```
-
-*(Automatically resolves whether the skill is installed at `.agents/skills/kubernetes/scripts/check-kubernetes.mjs`, `.claude/skills/kubernetes/scripts/check-kubernetes.mjs`, or `.cursor/skills/kubernetes/scripts/check-kubernetes.mjs`.)*
 
 ## Architecture & Implementation Rules
 
