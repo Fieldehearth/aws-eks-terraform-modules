@@ -4,7 +4,7 @@ description: "Production Terraform Infrastructure-as-Code engineering enforcing 
 license: MIT
 metadata:
   category: "Infrastructure as Code"
-  version: "2.4.1"
+  version: "2.4.0"
 ---
 
 # Terraform
@@ -19,6 +19,16 @@ Apply this skill when working on tasks involving:
 - Hardening remote state backends with KMS customer-managed encryption, versioning, TLS enforcement, and state locking
 - Refactoring resource addresses safely using declarative `moved` blocks without destroying stateful cloud infrastructure
 - Integrating `terraform fmt -check`, `terraform validate`, `tflint`, and saved-plan CI approvals into GitOps workflows
+
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-terraform.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/terraform/scripts/check-terraform.mjs --json || node .claude/skills/terraform/scripts/check-terraform.mjs --json || node .cursor/skills/terraform/scripts/check-terraform.mjs --json
+```
+
+*(Automatically resolves whether the skill is installed at `.agents/skills/terraform/scripts/check-terraform.mjs`, `.claude/skills/terraform/scripts/check-terraform.mjs`, or `.cursor/skills/terraform/scripts/check-terraform.mjs`.)*
 
 ## Architecture & Implementation Rules
 

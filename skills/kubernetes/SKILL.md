@@ -4,7 +4,7 @@ description: "Production Kubernetes workload engineering enforcing Restricted Po
 license: MIT
 metadata:
   category: "Containers & Orchestration"
-  version: "2.4.1"
+  version: "2.4.0"
 ---
 
 # Kubernetes
@@ -19,6 +19,16 @@ Apply this skill when working on tasks involving:
 - Enforcing Pod Security Standards (`restricted`) with non-root UIDs, read-only root filesystems, and dropped Linux capabilities
 - Eliminating rolling-update traffic drops via `startupProbe`/`readinessProbe`, `preStop` hooks, and `terminationGracePeriodSeconds`
 - Debugging pod scheduling, OOMKills, CrashLoopBackOff, and east-west zero-trust network segmentation
+
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-kubernetes.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/kubernetes/scripts/check-kubernetes.mjs --json || node .claude/skills/kubernetes/scripts/check-kubernetes.mjs --json || node .cursor/skills/kubernetes/scripts/check-kubernetes.mjs --json
+```
+
+*(Automatically resolves whether the skill is installed at `.agents/skills/kubernetes/scripts/check-kubernetes.mjs`, `.claude/skills/kubernetes/scripts/check-kubernetes.mjs`, or `.cursor/skills/kubernetes/scripts/check-kubernetes.mjs`.)*
 
 ## Architecture & Implementation Rules
 
