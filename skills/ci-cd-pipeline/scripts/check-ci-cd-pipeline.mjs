@@ -4,6 +4,7 @@
 // Repository Baseline Suite: Fieldehearth/aws-eks-terraform-modules (edition 34f9335704da)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "ci-cd-pipeline";
 const SKILL_TITLE = "CI CD Pipeline";

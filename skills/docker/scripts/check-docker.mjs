@@ -4,6 +4,7 @@
 // Repository Baseline Suite: Fieldehearth/aws-eks-terraform-modules (edition 3b5059aa7add)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "docker";
 const SKILL_TITLE = "Docker";

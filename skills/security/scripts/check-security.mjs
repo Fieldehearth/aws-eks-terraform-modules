@@ -4,6 +4,7 @@
 // Repository Baseline Suite: Fieldehearth/aws-eks-terraform-modules (edition 41ebfdb8143f)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "security";
 const SKILL_TITLE = "Security";

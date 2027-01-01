@@ -4,6 +4,7 @@
 // Repository Baseline Suite: Fieldehearth/aws-eks-terraform-modules (edition f653eb07bd47)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "kubernetes";
 const SKILL_TITLE = "Kubernetes";
