@@ -16,10 +16,10 @@ Production container image engineering using BuildKit multi-stage Dockerfiles, d
 When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-docker.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
 
 ```console
-node .agents/skills/docker/scripts/check-docker.mjs --json || node "$HOME/.agents/skills/docker/scripts/check-docker.mjs" --json || node "%USERPROFILE%/.agents/skills/docker/scripts/check-docker.mjs" --json || node .claude/skills/docker/scripts/check-docker.mjs --json || node .cursor/skills/docker/scripts/check-docker.mjs --json
+node .agents/skills/docker/scripts/check-docker.mjs --json
 ```
 
-*(Resolves both project-local installs at `.agents/skills/docker/scripts/check-docker.mjs`, `.claude/skills/docker/scripts/check-docker.mjs`, `.cursor/skills/docker/scripts/check-docker.mjs` and global `-g` installs at `~/.agents/skills/docker/`.)*
+*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/docker/scripts/check-docker.mjs --json` or `node .cursor/skills/docker/scripts/check-docker.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-docker.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

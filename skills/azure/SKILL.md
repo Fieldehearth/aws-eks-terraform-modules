@@ -16,10 +16,10 @@ Production Microsoft Azure infrastructure engineering using modular Bicep templa
 When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-azure.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
 
 ```console
-node .agents/skills/azure/scripts/check-azure.mjs --json || node "$HOME/.agents/skills/azure/scripts/check-azure.mjs" --json || node "%USERPROFILE%/.agents/skills/azure/scripts/check-azure.mjs" --json || node .claude/skills/azure/scripts/check-azure.mjs --json || node .cursor/skills/azure/scripts/check-azure.mjs --json
+node .agents/skills/azure/scripts/check-azure.mjs --json
 ```
 
-*(Resolves both project-local installs at `.agents/skills/azure/scripts/check-azure.mjs`, `.claude/skills/azure/scripts/check-azure.mjs`, `.cursor/skills/azure/scripts/check-azure.mjs` and global `-g` installs at `~/.agents/skills/azure/`.)*
+*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/azure/scripts/check-azure.mjs --json` or `node .cursor/skills/azure/scripts/check-azure.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-azure.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 
