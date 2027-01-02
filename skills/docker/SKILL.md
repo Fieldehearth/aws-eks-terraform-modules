@@ -1,6 +1,6 @@
 ---
 name: docker
-description: "Production container image engineering using BuildKit multi-stage Dockerfiles, digest-pinned base images, deterministic layer caching, credential mounts, non-root distroless runtimes, and `.dockerignore` hygiene."
+description: "Production container image engineering using BuildKit multi-stage Dockerfiles, digest-pinned base images, deterministic layer caching, credential mounts, non-root distroless runtimes, and `.dockerignore` hygiene (run `node .agents/skills/docker/scripts/check-docker.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Containers & Orchestration"

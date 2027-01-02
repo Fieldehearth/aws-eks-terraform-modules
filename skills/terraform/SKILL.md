@@ -1,6 +1,6 @@
 ---
 name: terraform
-description: "Production Terraform Infrastructure-as-Code engineering enforcing pinned providers, encrypted locked remote state, input `validation` blocks, continuous `check` assertions, safe `moved` refactors, and drift hygiene."
+description: "Production Terraform Infrastructure-as-Code engineering enforcing pinned providers, encrypted locked remote state, input `validation` blocks, continuous `check` assertions, safe `moved` refactors, and drift hygiene (run `node .agents/skills/terraform/scripts/check-terraform.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Infrastructure as Code"

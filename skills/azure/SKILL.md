@@ -1,6 +1,6 @@
 ---
 name: azure
-description: "Production Microsoft Azure infrastructure engineering using modular Bicep templates, user-assigned Managed Identities, Key Vault RBAC secret references, private VNet integration, and zone-redundant workloads."
+description: "Production Microsoft Azure infrastructure engineering using modular Bicep templates, user-assigned Managed Identities, Key Vault RBAC secret references, private VNet integration, and zone-redundant workloads (run `node .agents/skills/azure/scripts/check-azure.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Cloud Platforms"

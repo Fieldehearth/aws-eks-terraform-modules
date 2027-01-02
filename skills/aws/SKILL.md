@@ -1,6 +1,6 @@
 ---
 name: aws
-description: "Production Amazon Web Services workload architecture combining separated ECS task/execution IAM roles, deployment circuit breakers with auto-rollback, Secrets Manager injection, private subnets, and autoscaling."
+description: "Production Amazon Web Services workload architecture combining separated ECS task/execution IAM roles, deployment circuit breakers with auto-rollback, Secrets Manager injection, private subnets, and autoscaling (run `node .agents/skills/aws/scripts/check-aws.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Cloud Platforms"

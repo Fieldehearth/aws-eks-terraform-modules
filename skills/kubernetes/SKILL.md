@@ -1,6 +1,6 @@
 ---
 name: kubernetes
-description: "Production Kubernetes workload engineering enforcing Restricted Pod Security Standards, immutable image digests, topology spread, graceful SIGTERM drainage, PodDisruptionBudgets, and default-deny NetworkPolicies."
+description: "Production Kubernetes workload engineering enforcing Restricted Pod Security Standards, immutable image digests, topology spread, graceful SIGTERM drainage, PodDisruptionBudgets, and default-deny NetworkPolicies (run `node .agents/skills/kubernetes/scripts/check-kubernetes.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Containers & Orchestration"
