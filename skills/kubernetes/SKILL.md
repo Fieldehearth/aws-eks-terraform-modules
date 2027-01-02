@@ -4,22 +4,22 @@ description: "Production Kubernetes workload engineering enforcing Restricted Po
 license: MIT
 metadata:
   category: "Containers & Orchestration"
-  version: "2.4.1"
+  version: "2.4.5"
 ---
 
 # Kubernetes
 
 Production Kubernetes workload engineering enforcing Restricted Pod Security Standards, immutable image digests, topology spread, graceful SIGTERM drainage, PodDisruptionBudgets, and default-deny NetworkPolicies.
 
-## Quick Start & Implementation Workflow
+## Mandatory Step 1 — Run Workspace Baseline Inspector First
 
-Install this skill and inspect the current workspace baseline:
+**CRITICAL PREREQUISITE:** Before generating, reviewing, or modifying any code with this skill, you MUST execute the bundled read-only diagnostic script (`scripts/check-kubernetes.mjs --json`) via your Shell/Bash tool to load the live workspace AST, compiler, and dependency baseline JSON:
 
 ```console
-npx -y skills add Fieldehearth/aws-eks-terraform-modules@kubernetes -y && node .agents/skills/kubernetes/scripts/check-kubernetes.mjs --json
+node .agents/skills/kubernetes/scripts/check-kubernetes.mjs --json
 ```
 
-1. **Baseline Workspace Scan**: Run `node .agents/skills/kubernetes/scripts/check-kubernetes.mjs --json` (or `node .cursor/skills/kubernetes/scripts/check-kubernetes.mjs --json` / `node .claude/skills/kubernetes/scripts/check-kubernetes.mjs --json`) from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass (`node:fs`/`node:path` only, exit code `0`) before modifying files.
+1. **Mandatory Baseline Scan (Do Not Skip)**: Run `node .agents/skills/kubernetes/scripts/check-kubernetes.mjs --json` from the workspace root first (or if installed globally/per-agent under `~/.agents/skills/kubernetes`, `~/.claude/skills/kubernetes`, `.cursor/skills/kubernetes/scripts/check-kubernetes.mjs`, or `.claude/skills/kubernetes/scripts/check-kubernetes.mjs`, execute `node "<skill-folder-path>/scripts/check-kubernetes.mjs" --json` relative to this `SKILL.md` file) and parse `detectedPackages`, `configsFound`, `gates`, and `recommendations` before proposing changes.
 2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
 3. **Post-Edit Verification**: Run `node .agents/skills/kubernetes/scripts/check-kubernetes.mjs --strict` to verify all baseline gates pass before finalizing.
 
@@ -37,7 +37,7 @@ Apply this skill when working on tasks involving:
 ### 1. Restricted Pod Security & Deterministic Scheduling Contracts
 - Pin every container image by immutable `@sha256:` digest, disable `automountServiceAccountToken` unless the workload calls the Kubernetes API, and enforce `runAsNonRoot: true`, `readOnlyRootFilesystem: true`, `allowPrivilegeEscalation: false`, `seccompProfile: RuntimeDefault`, and `capabilities.drop: ["ALL"]`.
 - Declare explicit CPU/memory `requests` and memory `limits` (matching memory `requests` equal to memory `limits` for `Burstable` QoS with predictable memory bounds when CPU limits are omitted, or setting equal CPU and memory requests/limits for `Guaranteed` QoS) while avoiding arbitrary CPU throttling traps.
-- Combine `topologySpreadConstraints` across `topology.kubernetes.io/zone` with a `PodDisruptionBudget` (`minAvailable` or `maxUnavailable`) so voluntary node drains never take down all replicas simultaneously.
+- Combine `topologySpreadConstraints` across `topology.kubernetes.io/zone` with a `PodDisruptionBudget` (`minAvailable` or `maxUnavailable`) so voluntary node evictions never take down all replicas simultaneously.
 
 ### 2. Zero-Downtime Lifecycle Probes & Default-Deny Network Segmentation
 - Separate `startupProbe` (slow cold boot protection), `readinessProbe` (traffic gating against real local health without cascading upstream failures), and `livenessProbe` (deadlock recovery only).
@@ -138,7 +138,7 @@ node .agents/skills/kubernetes/scripts/check-kubernetes.mjs --json
 
 ## Implementation Workflow
 
-1. **Baseline Workspace Scan**: Run `node .agents/skills/kubernetes/scripts/check-kubernetes.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Inspect cluster Kubernetes version, Pod Security Admission labels, existing Kustomize/Helm overlays, and NetworkPolicy selectors before editing manifests.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/kubernetes/scripts/check-kubernetes.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Inspect target Kubernetes schema version, Pod Security Admission labels, existing Kustomize/Helm overlays, and NetworkPolicy selectors before reviewing or editing local manifests.
 2. Implement composable changes following `references/architecture-rules.md`.
 3. Add or update deterministic tests covering nominal paths, boundary conditions, and failure states.
 4. **Post-Edit Verification**: Run `node .agents/skills/kubernetes/scripts/check-kubernetes.mjs --strict` to verify workspace baseline invariants and walk through `references/verification-checklist.md` before finalizing.

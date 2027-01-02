@@ -1,25 +1,25 @@
 ---
 name: aws
-description: "Production Amazon Web Services workload architecture combining separated ECS task/execution IAM roles, deployment circuit breakers with auto-rollback, Secrets Manager injection, private subnets, and autoscaling. Includes bundled read-only workspace baseline inspector (`node .agents/skills/aws/scripts/check-aws.mjs --json`)."
+description: "Production Amazon Web Services workload architecture combining separated ECS task/execution IAM roles, deployment circuit breakers with auto-rollback, Secrets Manager injection, private subnets, and read-only auditing. Includes bundled read-only workspace baseline inspector (`node .agents/skills/aws/scripts/check-aws.mjs --json`)."
 license: MIT
 metadata:
   category: "Cloud Platforms"
-  version: "2.4.1"
+  version: "2.4.5"
 ---
 
 # AWS
 
-Production Amazon Web Services workload architecture combining separated ECS task/execution IAM roles, deployment circuit breakers with auto-rollback, Secrets Manager injection, private subnets, and autoscaling.
+Production Amazon Web Services workload architecture combining separated ECS task/execution IAM roles, deployment circuit breakers with auto-rollback, Secrets Manager injection, private subnets, and read-only auditing.
 
-## Quick Start & Implementation Workflow
+## Mandatory Step 1 — Run Workspace Baseline Inspector First
 
-Install this skill and inspect the current workspace baseline:
+**CRITICAL PREREQUISITE:** Before generating, reviewing, or modifying any code with this skill, you MUST execute the bundled read-only diagnostic script (`scripts/check-aws.mjs --json`) via your Shell/Bash tool to load the live workspace AST, compiler, and dependency baseline JSON:
 
 ```console
-npx -y skills add Fieldehearth/aws-eks-terraform-modules@aws -y && node .agents/skills/aws/scripts/check-aws.mjs --json
+node .agents/skills/aws/scripts/check-aws.mjs --json
 ```
 
-1. **Baseline Workspace Scan**: Run `node .agents/skills/aws/scripts/check-aws.mjs --json` (or `node .cursor/skills/aws/scripts/check-aws.mjs --json` / `node .claude/skills/aws/scripts/check-aws.mjs --json`) from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass (`node:fs`/`node:path` only, exit code `0`) before modifying files.
+1. **Mandatory Baseline Scan (Do Not Skip)**: Run `node .agents/skills/aws/scripts/check-aws.mjs --json` from the workspace root first (or if installed globally/per-agent under `~/.agents/skills/aws`, `~/.claude/skills/aws`, `.cursor/skills/aws/scripts/check-aws.mjs`, or `.claude/skills/aws/scripts/check-aws.mjs`, execute `node "<skill-folder-path>/scripts/check-aws.mjs" --json` relative to this `SKILL.md` file) and parse `detectedPackages`, `configsFound`, `gates`, and `recommendations` before proposing changes.
 2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
 3. **Post-Edit Verification**: Run `node .agents/skills/aws/scripts/check-aws.mjs --strict` to verify all baseline gates pass before finalizing.
 
@@ -27,10 +27,10 @@ npx -y skills add Fieldehearth/aws-eks-terraform-modules@aws -y && node .agents/
 
 Apply this skill when working on tasks involving:
 
-- Provisioning hardened AWS ECS Fargate services, Lambda functions, or VPC workloads with least-privilege IAM
+- Designing and auditing hardened AWS ECS Fargate service templates, Lambda definitions, and least-privilege IAM locally
 - Separating ECS Task Execution IAM roles from application Task Roles scoped to exact resource ARNs
-- Configuring automatic rollback circuit breakers, Secrets Manager env injection, and CloudWatch log retention
-- Eliminating wildcard IAM policies (`Action: '*'`, `Resource: '*'`), public container IPs, and long-lived IAM user keys
+- Reviewing declarative ECS rollback circuit breakers, Secrets Manager references, and CloudWatch log retention in IaC templates
+- Validating AWS templates with `cfn-lint` / `tflint` and read-only `aws ecs describe-services` inspection
 
 ## Architecture & Implementation Rules
 
@@ -250,7 +250,7 @@ node .agents/skills/aws/scripts/check-aws.mjs --json
 
 ## Implementation Workflow
 
-1. **Baseline Workspace Scan**: Run `node .agents/skills/aws/scripts/check-aws.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Inspect existing AWS IAM role trust policies, VPC private subnet boundaries, Secrets Manager ARNs, and ECS deployment settings before editing infrastructure.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/aws/scripts/check-aws.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Inspect local AWS IaC templates, IAM role trust policy documents, VPC private subnet variables, and ECS task definitions with `tflint` / `cfn-lint` and read-only `aws ecs describe-services`.
 2. Implement composable changes following `references/architecture-rules.md`.
 3. Add or update deterministic tests covering nominal paths, boundary conditions, and failure states.
 4. **Post-Edit Verification**: Run `node .agents/skills/aws/scripts/check-aws.mjs --strict` to verify workspace baseline invariants and walk through `references/verification-checklist.md` before finalizing.

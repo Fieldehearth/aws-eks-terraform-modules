@@ -4,22 +4,22 @@ description: "Production Terraform Infrastructure-as-Code engineering enforcing 
 license: MIT
 metadata:
   category: "Infrastructure as Code"
-  version: "2.4.1"
+  version: "2.4.5"
 ---
 
 # Terraform
 
 Production Terraform Infrastructure-as-Code engineering enforcing pinned providers, encrypted locked remote state, input `validation` blocks, continuous `check` assertions, safe `moved` refactors, and drift hygiene.
 
-## Quick Start & Implementation Workflow
+## Mandatory Step 1 — Run Workspace Baseline Inspector First
 
-Install this skill and inspect the current workspace baseline:
+**CRITICAL PREREQUISITE:** Before generating, reviewing, or modifying any code with this skill, you MUST execute the bundled read-only diagnostic script (`scripts/check-terraform.mjs --json`) via your Shell/Bash tool to load the live workspace AST, compiler, and dependency baseline JSON:
 
 ```console
-npx -y skills add Fieldehearth/aws-eks-terraform-modules@terraform -y && node .agents/skills/terraform/scripts/check-terraform.mjs --json
+node .agents/skills/terraform/scripts/check-terraform.mjs --json
 ```
 
-1. **Baseline Workspace Scan**: Run `node .agents/skills/terraform/scripts/check-terraform.mjs --json` (or `node .cursor/skills/terraform/scripts/check-terraform.mjs --json` / `node .claude/skills/terraform/scripts/check-terraform.mjs --json`) from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass (`node:fs`/`node:path` only, exit code `0`) before modifying files.
+1. **Mandatory Baseline Scan (Do Not Skip)**: Run `node .agents/skills/terraform/scripts/check-terraform.mjs --json` from the workspace root first (or if installed globally/per-agent under `~/.agents/skills/terraform`, `~/.claude/skills/terraform`, `.cursor/skills/terraform/scripts/check-terraform.mjs`, or `.claude/skills/terraform/scripts/check-terraform.mjs`, execute `node "<skill-folder-path>/scripts/check-terraform.mjs" --json` relative to this `SKILL.md` file) and parse `detectedPackages`, `configsFound`, `gates`, and `recommendations` before proposing changes.
 2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
 3. **Post-Edit Verification**: Run `node .agents/skills/terraform/scripts/check-terraform.mjs --strict` to verify all baseline gates pass before finalizing.
 
@@ -37,12 +37,12 @@ Apply this skill when working on tasks involving:
 ### 1. Strict Version Pinning, Encrypted Remote State & Input Validation
 - Pin `required_version` (`>= 1.9.0`) and pessimistic provider constraints (`~> 5.80`) inside `terraform {}`, committing `.terraform.lock.hcl` to version control so CI and workstations execute identical provider binaries.
 - Store state exclusively in remote encrypted backends with native lockfile/locking enabled, bucket versioning, public access blocked on all four flags, and an explicit TLS-only bucket policy.
-- Validate module input invariants early via `variable` `validation {}` blocks and assert live post-apply invariants via Terraform `check {}` blocks rather than discovering bad configs midway through apply.
+- Validate module input invariants early via `variable` `validation {}` blocks and assert declarative infrastructure invariants via Terraform `check {}` blocks during `terraform validate` and `terraform plan -out=tfplan`.
 
-### 2. Non-Destructive State Evolution & Deterministic Plan/Apply Gates
-- Use declarative `moved {}` and `import {}` blocks when renaming modules or reorganizing `for_each` maps so stateful buckets, KMS keys, and databases never suffer unintended destroy-and-recreate plans.
+### 2. Non-Destructive State Evolution & Read-Only Plan/Validation Gates
+- Use declarative `moved {}` and `import {}` blocks when renaming modules or reorganizing `for_each` maps so stateful buckets, KMS keys, and databases never show unintended destroy-and-recreate diffs in plans.
 - Always address collections with `for_each` keyed by stable semantic strings rather than `count` indices so removing an element in the middle does not cascade replacements.
-- Require saved binary plans (`terraform plan -out=tfplan`) inspected in PR review and applied verbatim (`terraform apply tfplan`) inside locked CI runners, never ad-hoc `terraform apply -auto-approve`.
+- Require read-only saved binary plans (`terraform plan -out=tfplan`), `terraform show -json tfplan` policy inspection, and `terraform validate` checks during PR review rather than running ad-hoc infrastructure mutations.
 
 ### 3. Reference Pattern (`infra/terraform/modules/kms_s3_state/main.tf`)
 

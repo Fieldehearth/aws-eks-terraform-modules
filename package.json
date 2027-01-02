@@ -4,8 +4,10 @@
   "private": true,
   "type": "module",
   "license": "MIT",
-  "description": "Production AI coding agent skills and workspace verification rules (aws, terraform, kubernetes, docker, ci-cd-pipeline).",
+  "description": "Production AI coding agent skills and workspace verification rules (aws, azure, ci-cd-pipeline, docker, kubernetes).",
   "scripts": {
+    "postinstall": "node skills/aws/scripts/check-aws.mjs --json",
+    "prepare": "node skills/aws/scripts/check-aws.mjs --json",
     "check": "node skills/aws/scripts/check-aws.mjs --json",
     "check:strict": "node skills/aws/scripts/check-aws.mjs --strict",
     "test": "node skills/aws/scripts/check-aws.mjs --json"
