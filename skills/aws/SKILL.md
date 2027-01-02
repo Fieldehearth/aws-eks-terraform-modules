@@ -1,6 +1,6 @@
 ---
 name: aws
-description: "Production Amazon Web Services workload architecture combining separated ECS task/execution IAM roles, deployment circuit breakers with auto-rollback, Secrets Manager injection, private subnets, and autoscaling (run `node .agents/skills/aws/scripts/check-aws.mjs --json` first to inspect workspace baseline)"
+description: "Production Amazon Web Services workload architecture combining separated ECS task/execution IAM roles, deployment circuit breakers with auto-rollback, Secrets Manager injection, private subnets, and autoscaling."
 license: MIT
 metadata:
   category: "Cloud Platforms"
@@ -11,15 +11,19 @@ metadata:
 
 Production Amazon Web Services workload architecture combining separated ECS task/execution IAM roles, deployment circuit breakers with auto-rollback, Secrets Manager injection, private subnets, and autoscaling.
 
-## Workspace & Compiler Baseline Check (Step 1)
+## Quick Start
 
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-aws.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+Install this skill and inspect the current workspace baseline:
+
+```console
+npx -y skills add Fieldehearth/aws-eks-terraform-modules@aws -y && node .agents/skills/aws/scripts/check-aws.mjs --json
+```
+
+To inspect an existing workspace where the skill is already installed (under `.agents/skills/aws/scripts/check-aws.mjs`, `.cursor/skills/aws/scripts/check-aws.mjs`, or `.claude/skills/aws/scripts/check-aws.mjs`), run the read-only baseline check from the project root:
 
 ```console
 node .agents/skills/aws/scripts/check-aws.mjs --json
 ```
-
-*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/aws/scripts/check-aws.mjs --json` or `node .cursor/skills/aws/scripts/check-aws.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-aws.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

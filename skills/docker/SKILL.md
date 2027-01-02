@@ -1,6 +1,6 @@
 ---
 name: docker
-description: "Production container image engineering using BuildKit multi-stage Dockerfiles, digest-pinned base images, deterministic layer caching, credential mounts, non-root distroless runtimes, and `.dockerignore` hygiene (run `node .agents/skills/docker/scripts/check-docker.mjs --json` first to inspect workspace baseline)"
+description: "Production container image engineering using BuildKit multi-stage Dockerfiles, digest-pinned base images, deterministic layer caching, credential mounts, non-root distroless runtimes, and `.dockerignore` hygiene."
 license: MIT
 metadata:
   category: "Containers & Orchestration"
@@ -11,15 +11,19 @@ metadata:
 
 Production container image engineering using BuildKit multi-stage Dockerfiles, digest-pinned base images, deterministic layer caching, credential mounts, non-root distroless runtimes, and `.dockerignore` hygiene.
 
-## Workspace & Compiler Baseline Check (Step 1)
+## Quick Start
 
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-docker.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+Install this skill and inspect the current workspace baseline:
+
+```console
+npx -y skills add Fieldehearth/aws-eks-terraform-modules@docker -y && node .agents/skills/docker/scripts/check-docker.mjs --json
+```
+
+To inspect an existing workspace where the skill is already installed (under `.agents/skills/docker/scripts/check-docker.mjs`, `.cursor/skills/docker/scripts/check-docker.mjs`, or `.claude/skills/docker/scripts/check-docker.mjs`), run the read-only baseline check from the project root:
 
 ```console
 node .agents/skills/docker/scripts/check-docker.mjs --json
 ```
-
-*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/docker/scripts/check-docker.mjs --json` or `node .cursor/skills/docker/scripts/check-docker.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-docker.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

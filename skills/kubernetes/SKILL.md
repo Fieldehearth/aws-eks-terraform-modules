@@ -1,6 +1,6 @@
 ---
 name: kubernetes
-description: "Production Kubernetes workload engineering enforcing Restricted Pod Security Standards, immutable image digests, topology spread, graceful SIGTERM drainage, PodDisruptionBudgets, and default-deny NetworkPolicies (run `node .agents/skills/kubernetes/scripts/check-kubernetes.mjs --json` first to inspect workspace baseline)"
+description: "Production Kubernetes workload engineering enforcing Restricted Pod Security Standards, immutable image digests, topology spread, graceful SIGTERM drainage, PodDisruptionBudgets, and default-deny NetworkPolicies."
 license: MIT
 metadata:
   category: "Containers & Orchestration"
@@ -11,15 +11,19 @@ metadata:
 
 Production Kubernetes workload engineering enforcing Restricted Pod Security Standards, immutable image digests, topology spread, graceful SIGTERM drainage, PodDisruptionBudgets, and default-deny NetworkPolicies.
 
-## Workspace & Compiler Baseline Check (Step 1)
+## Quick Start
 
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-kubernetes.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+Install this skill and inspect the current workspace baseline:
+
+```console
+npx -y skills add Fieldehearth/aws-eks-terraform-modules@kubernetes -y && node .agents/skills/kubernetes/scripts/check-kubernetes.mjs --json
+```
+
+To inspect an existing workspace where the skill is already installed (under `.agents/skills/kubernetes/scripts/check-kubernetes.mjs`, `.cursor/skills/kubernetes/scripts/check-kubernetes.mjs`, or `.claude/skills/kubernetes/scripts/check-kubernetes.mjs`), run the read-only baseline check from the project root:
 
 ```console
 node .agents/skills/kubernetes/scripts/check-kubernetes.mjs --json
 ```
-
-*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/kubernetes/scripts/check-kubernetes.mjs --json` or `node .cursor/skills/kubernetes/scripts/check-kubernetes.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-kubernetes.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

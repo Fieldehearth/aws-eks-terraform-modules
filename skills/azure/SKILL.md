@@ -1,6 +1,6 @@
 ---
 name: azure
-description: "Production Microsoft Azure infrastructure engineering using modular Bicep templates, user-assigned Managed Identities, Key Vault RBAC secret references, private VNet integration, and zone-redundant workloads (run `node .agents/skills/azure/scripts/check-azure.mjs --json` first to inspect workspace baseline)"
+description: "Production Microsoft Azure infrastructure engineering using modular Bicep templates, user-assigned Managed Identities, Key Vault RBAC secret references, private VNet integration, and zone-redundant workloads."
 license: MIT
 metadata:
   category: "Cloud Platforms"
@@ -11,15 +11,19 @@ metadata:
 
 Production Microsoft Azure infrastructure engineering using modular Bicep templates, user-assigned Managed Identities, Key Vault RBAC secrets references, private VNet integration, and zone-redundant workloads.
 
-## Workspace & Compiler Baseline Check (Step 1)
+## Quick Start
 
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-azure.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+Install this skill and inspect the current workspace baseline:
+
+```console
+npx -y skills add Fieldehearth/aws-eks-terraform-modules@azure -y && node .agents/skills/azure/scripts/check-azure.mjs --json
+```
+
+To inspect an existing workspace where the skill is already installed (under `.agents/skills/azure/scripts/check-azure.mjs`, `.cursor/skills/azure/scripts/check-azure.mjs`, or `.claude/skills/azure/scripts/check-azure.mjs`), run the read-only baseline check from the project root:
 
 ```console
 node .agents/skills/azure/scripts/check-azure.mjs --json
 ```
-
-*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/azure/scripts/check-azure.mjs --json` or `node .cursor/skills/azure/scripts/check-azure.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-azure.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

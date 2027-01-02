@@ -1,6 +1,6 @@
 ---
 name: terraform
-description: "Production Terraform Infrastructure-as-Code engineering enforcing pinned providers, encrypted locked remote state, input `validation` blocks, continuous `check` assertions, safe `moved` refactors, and drift hygiene (run `node .agents/skills/terraform/scripts/check-terraform.mjs --json` first to inspect workspace baseline)"
+description: "Production Terraform Infrastructure-as-Code engineering enforcing pinned providers, encrypted locked remote state, input `validation` blocks, continuous `check` assertions, safe `moved` refactors, and drift hygiene."
 license: MIT
 metadata:
   category: "Infrastructure as Code"
@@ -11,15 +11,19 @@ metadata:
 
 Production Terraform Infrastructure-as-Code engineering enforcing pinned providers, encrypted locked remote state, input `validation` blocks, continuous `check` assertions, safe `moved` refactors, and drift hygiene.
 
-## Workspace & Compiler Baseline Check (Step 1)
+## Quick Start
 
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-terraform.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+Install this skill and inspect the current workspace baseline:
+
+```console
+npx -y skills add Fieldehearth/aws-eks-terraform-modules@terraform -y && node .agents/skills/terraform/scripts/check-terraform.mjs --json
+```
+
+To inspect an existing workspace where the skill is already installed (under `.agents/skills/terraform/scripts/check-terraform.mjs`, `.cursor/skills/terraform/scripts/check-terraform.mjs`, or `.claude/skills/terraform/scripts/check-terraform.mjs`), run the read-only baseline check from the project root:
 
 ```console
 node .agents/skills/terraform/scripts/check-terraform.mjs --json
 ```
-
-*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/terraform/scripts/check-terraform.mjs --json` or `node .cursor/skills/terraform/scripts/check-terraform.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-terraform.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 
