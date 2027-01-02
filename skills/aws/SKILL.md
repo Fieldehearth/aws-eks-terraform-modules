@@ -1,6 +1,6 @@
 ---
 name: aws
-description: "Production Amazon Web Services workload architecture combining separated ECS task/execution IAM roles, deployment circuit breakers with auto-rollback, Secrets Manager injection, private subnets, and autoscaling."
+description: "Production Amazon Web Services workload architecture combining separated ECS task/execution IAM roles, deployment circuit breakers with auto-rollback, Secrets Manager injection, private subnets, and autoscaling. Includes bundled read-only workspace baseline inspector (`node .agents/skills/aws/scripts/check-aws.mjs --json`)."
 license: MIT
 metadata:
   category: "Cloud Platforms"
@@ -11,7 +11,7 @@ metadata:
 
 Production Amazon Web Services workload architecture combining separated ECS task/execution IAM roles, deployment circuit breakers with auto-rollback, Secrets Manager injection, private subnets, and autoscaling.
 
-## Quick Start
+## Quick Start & Implementation Workflow
 
 Install this skill and inspect the current workspace baseline:
 
@@ -19,11 +19,9 @@ Install this skill and inspect the current workspace baseline:
 npx -y skills add Fieldehearth/aws-eks-terraform-modules@aws -y && node .agents/skills/aws/scripts/check-aws.mjs --json
 ```
 
-To inspect an existing workspace where the skill is already installed (under `.agents/skills/aws/scripts/check-aws.mjs`, `.cursor/skills/aws/scripts/check-aws.mjs`, or `.claude/skills/aws/scripts/check-aws.mjs`), run the read-only baseline check from the project root:
-
-```console
-node .agents/skills/aws/scripts/check-aws.mjs --json
-```
+1. **Baseline Workspace Scan**: Run `node .agents/skills/aws/scripts/check-aws.mjs --json` (or `node .cursor/skills/aws/scripts/check-aws.mjs --json` / `node .claude/skills/aws/scripts/check-aws.mjs --json`) from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass (`node:fs`/`node:path` only, exit code `0`) before modifying files.
+2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
+3. **Post-Edit Verification**: Run `node .agents/skills/aws/scripts/check-aws.mjs --strict` to verify all baseline gates pass before finalizing.
 
 ## When to Use
 
