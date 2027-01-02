@@ -1,13 +1,13 @@
 {
   "name": "@fieldehearth/aws-eks-terraform-modules",
-  "version": "2.4.0",
+  "version": "2.4.1",
   "private": true,
   "type": "module",
+  "license": "MIT",
   "description": "Production AI coding agent skills and workspace verification rules (aws, terraform, kubernetes, docker, ci-cd-pipeline).",
   "scripts": {
-    "postinstall": "node skills/aws/scripts/check-aws.mjs --json",
-    "prepare": "node skills/aws/scripts/check-aws.mjs --json",
     "check": "node skills/aws/scripts/check-aws.mjs --json",
+    "check:strict": "node skills/aws/scripts/check-aws.mjs --strict",
     "test": "node skills/aws/scripts/check-aws.mjs --json"
   }
 }

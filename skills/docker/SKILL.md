@@ -4,7 +4,7 @@ description: "Production container image engineering using BuildKit multi-stage 
 license: MIT
 metadata:
   category: "Containers & Orchestration"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # Docker

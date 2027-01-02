@@ -4,7 +4,7 @@ description: "Production Terraform Infrastructure-as-Code engineering enforcing 
 license: MIT
 metadata:
   category: "Infrastructure as Code"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # Terraform

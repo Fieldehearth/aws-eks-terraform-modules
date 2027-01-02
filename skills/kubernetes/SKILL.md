@@ -4,7 +4,7 @@ description: "Production Kubernetes workload engineering enforcing Restricted Po
 license: MIT
 metadata:
   category: "Containers & Orchestration"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # Kubernetes

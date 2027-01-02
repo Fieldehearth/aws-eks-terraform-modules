@@ -4,7 +4,7 @@ description: "Production Amazon Web Services workload architecture combining sep
 license: MIT
 metadata:
   category: "Cloud Platforms"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # AWS
