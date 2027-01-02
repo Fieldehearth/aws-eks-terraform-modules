@@ -9,7 +9,7 @@ metadata:
 
 # Azure
 
-Production Microsoft Azure infrastructure engineering using modular Bicep templates, user-assigned Managed Identities, Key Vault RBAC secrets references, private VNet integration, and zone-redundant workloads.
+Production Microsoft Azure infrastructure engineering using modular Bicep templates, user-assigned Managed Identities, Key Vault RBAC secret references, private VNet integration, and zone-redundant workloads.
 
 ## Quick Start
 
@@ -36,10 +36,10 @@ Apply this skill when working on tasks involving:
 
 ## Architecture & Implementation Rules
 
-### 1. Zero-secrets Identity Architecture & Scoped Azure RBAC
+### 1. Zero-Secret Identity Architecture & Scoped Azure RBAC
 - Bind every Azure compute workload to a dedicated User-Assigned Managed Identity (`Microsoft.ManagedIdentity/userAssignedIdentities`) instead of shared service principal secrets or storage account access keys.
 - Grant narrow built-in Azure RBAC roles (`Key Vault Secrets User`, `AcrPull`, `Storage Blob Data Contributor`) scoped to the exact resource ID using deterministic `guid(resourceGroup().id, ...)` role assignment names.
-- Enable `enableRbacAuthorization: true`, `enableSoftDelete: true`, and `enablePurgeProtection: true` on Azure Key Vault and resolve secrets at runtime via Managed Identity secrets references.
+- Enable `enableRbacAuthorization: true`, `enableSoftDelete: true`, and `enablePurgeProtection: true` on Azure Key Vault and resolve secrets at runtime via Managed Identity secret references.
 
 ### 2. Resilient Bicep Modules, Private Networking & Diagnostic Telemetry
 - Pin stable Azure Resource Provider API versions explicitly on every `resource` declaration and enforce input constraints with `@allowed`, `@minLength`, and `@maxLength` Bicep decorators.
@@ -72,7 +72,7 @@ param containerImageDigest string
 @description('Existing delegated infrastructure subnet resource ID for private environment injection.')
 param infrastructureSubnetId string
 
-@description('Existing Azure Key Vault secrets URI for runtime database credentials.')
+@description('Existing Azure Key Vault secret URI for runtime database credentials.')
 param dbSecretUri string
 
 @description('Standard governance tags applied uniformly across all Azure resources.')
@@ -216,27 +216,27 @@ output containerAppFqdn string = apiApp.properties.configuration.ingress.fqdn
 
 ## Azure Workspace & Architecture Baseline Check (Baseline CLI)
 
-When implementing, refactoring, or auditing Azure modules, use the bundled read-only workspace inspector to inspect `infra/azure/container-app-env.bicep`, `main.bicep`, `bicepconfig.json`, target `*.bicep` files, and Azure architectural gates (`userAssignedIdentityAndScopedRbac`, `hardenedKeyVaultRbacAndPurgeProtection`, `internalVnetContainerAppWithKeyVaultSecretRef`, `noPublicKeyVaultOrAccessPoliciesHygiene`) before modifying files:
+When implementing, refactoring, or auditing Azure modules, run the bundled zero-dependency, read-only workspace inspector (`node:fs`/`node:path` only, no `npm install` required) first to inspect `infra/azure/container-app-env.bicep`, `main.bicep`, `bicepconfig.json`, target `*.bicep` files, and Azure architectural gates (`userAssignedIdentityAndScopedRbac`, `hardenedKeyVaultRbacAndPurgeProtection`, `internalVnetContainerAppWithKeyVaultSecretRef`, `noPublicKeyVaultOrAccessPoliciesHygiene`) in one pass instead of manual file-by-file probing:
 
 ```console
 node .agents/skills/azure/scripts/check-azure.mjs --json
 ```
 
-*(If loaded from `.cursor/skills/azure` or `.claude/skills/azure`, run the corresponding `scripts/check-azure.mjs` path from the workspace root.)*
+*(If this skill was loaded from `.cursor/skills/azure`, `.claude/skills/azure`, `.windsurf/skills/azure`, or `skills/azure`, replace `.agents/skills/azure` with that skill directory path when running from the workspace root.)*
 
 | Flag | Description |
 | :--- | :--- |
-| `--json` | Emit structured JSON workspace diagnostics (`azureBicepConfigReady`, `targetFilesFound`, `userAssignedIdentityAndScopedRbac`, `hardenedKeyVaultRbacAndPurgeProtection`, `internalVnetContainerAppWithKeyVaultSecretRef`, `noPublicKeyVaultOrAccessPoliciesHygiene`, `strictPassed`, `recommendations`) |
+| `--json` | Emit structured JSON workspace diagnostics with exit code `0` (`azureBicepConfigReady`, `targetFilesFound`, `userAssignedIdentityAndScopedRbac`, `hardenedKeyVaultRbacAndPurgeProtection`, `internalVnetContainerAppWithKeyVaultSecretRef`, `noPublicKeyVaultOrAccessPoliciesHygiene`, `strictPassed`, `recommendations`) |
 | `--strict` | Exit with code 1 if `azureBicepConfigReady`, `targetFilesFound`, `userAssignedIdentityAndScopedRbac`, `hardenedKeyVaultRbacAndPurgeProtection`, `internalVnetContainerAppWithKeyVaultSecretRef`, or `noPublicKeyVaultOrAccessPoliciesHygiene` fail (supported alone or combined with `--json` / `--schema`) |
 | `--schema` | Print resolved Azure manifest inventory, matched files per gate, and anti-pattern diagnostics |
 | `--cwd <dir>` | Inspect a target workspace directory instead of the current working directory |
 
 ## Implementation Workflow
 
-1. Inspect existing Azure Bicep modules, `bicepconfig.json` lint rules, Managed Identity role scopes, and deployment parameter files before modifying cloud resources. Run `node .agents/skills/azure/scripts/check-azure.mjs --json` from the workspace root to inspect active workspace baseline settings in one read-only pass.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/azure/scripts/check-azure.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Inspect existing Azure Bicep modules, `bicepconfig.json` lint rules, Managed Identity role scopes, and deployment parameter files before modifying cloud resources.
 2. Implement composable changes following `references/architecture-rules.md`.
 3. Add or update deterministic tests covering nominal paths, boundary conditions, and failure states.
-4. Verify workspace baseline invariants with `node .agents/skills/azure/scripts/check-azure.mjs --strict` and walk through `references/verification-checklist.md` before finalizing.
+4. **Post-Edit Verification**: Run `node .agents/skills/azure/scripts/check-azure.mjs --strict` to verify workspace baseline invariants and walk through `references/verification-checklist.md` before finalizing.
 
 ## Additional References
 

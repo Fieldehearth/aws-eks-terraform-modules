@@ -100,27 +100,27 @@ ENTRYPOINT ["/app/ledger-api"]
 
 ## Docker Workspace & Architecture Baseline Check (Baseline CLI)
 
-When implementing, refactoring, or auditing Docker modules, use the bundled read-only workspace inspector to inspect `deploy/Dockerfile.api`, `Dockerfile`, `.dockerignore`, target `*.api, *dockerfile` files, and Docker architectural gates (`digestPinnedMultiStageBuild`, `buildkitCacheMountsAndTrimpath`, `nonRootUidSignalsAndExecEntrypoint`, `noRootUserOrLatestImageTagInDockerfileHygiene`) before modifying files:
+When implementing, refactoring, or auditing Docker modules, run the bundled zero-dependency, read-only workspace inspector (`node:fs`/`node:path` only, no `npm install` required) first to inspect `deploy/Dockerfile.api`, `Dockerfile`, `.dockerignore`, target `*.api, *dockerfile` files, and Docker architectural gates (`digestPinnedMultiStageBuild`, `buildkitCacheMountsAndTrimpath`, `nonRootUidSignalsAndExecEntrypoint`, `noRootUserOrLatestImageTagInDockerfileHygiene`) in one pass instead of manual file-by-file probing:
 
 ```console
 node .agents/skills/docker/scripts/check-docker.mjs --json
 ```
 
-*(If loaded from `.cursor/skills/docker` or `.claude/skills/docker`, run the corresponding `scripts/check-docker.mjs` path from the workspace root.)*
+*(If this skill was loaded from `.cursor/skills/docker`, `.claude/skills/docker`, `.windsurf/skills/docker`, or `skills/docker`, replace `.agents/skills/docker` with that skill directory path when running from the workspace root.)*
 
 | Flag | Description |
 | :--- | :--- |
-| `--json` | Emit structured JSON workspace diagnostics (`dockerfileAndDockerignoreReady`, `targetFilesFound`, `digestPinnedMultiStageBuild`, `buildkitCacheMountsAndTrimpath`, `nonRootUidSignalsAndExecEntrypoint`, `noRootUserOrLatestImageTagInDockerfileHygiene`, `strictPassed`, `recommendations`) |
+| `--json` | Emit structured JSON workspace diagnostics with exit code `0` (`dockerfileAndDockerignoreReady`, `targetFilesFound`, `digestPinnedMultiStageBuild`, `buildkitCacheMountsAndTrimpath`, `nonRootUidSignalsAndExecEntrypoint`, `noRootUserOrLatestImageTagInDockerfileHygiene`, `strictPassed`, `recommendations`) |
 | `--strict` | Exit with code 1 if `dockerfileAndDockerignoreReady`, `targetFilesFound`, `digestPinnedMultiStageBuild`, `buildkitCacheMountsAndTrimpath`, `nonRootUidSignalsAndExecEntrypoint`, or `noRootUserOrLatestImageTagInDockerfileHygiene` fail (supported alone or combined with `--json` / `--schema`) |
 | `--schema` | Print resolved Docker manifest inventory, matched files per gate, and anti-pattern diagnostics |
 | `--cwd <dir>` | Inspect a target workspace directory instead of the current working directory |
 
 ## Implementation Workflow
 
-1. Inspect existing `Dockerfile` stages, `.dockerignore` exclusions, base image digests, and runtime `USER`/`ENTRYPOINT` directives before modifying container builds. Run `node .agents/skills/docker/scripts/check-docker.mjs --json` from the workspace root to inspect active workspace baseline settings in one read-only pass.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/docker/scripts/check-docker.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Inspect existing `Dockerfile` stages, `.dockerignore` exclusions, base image digests, and runtime `USER`/`ENTRYPOINT` directives before modifying container builds.
 2. Implement composable changes following `references/architecture-rules.md`.
 3. Add or update deterministic tests covering nominal paths, boundary conditions, and failure states.
-4. Verify workspace baseline invariants with `node .agents/skills/docker/scripts/check-docker.mjs --strict` and walk through `references/verification-checklist.md` before finalizing.
+4. **Post-Edit Verification**: Run `node .agents/skills/docker/scripts/check-docker.mjs --strict` to verify workspace baseline invariants and walk through `references/verification-checklist.md` before finalizing.
 
 ## Additional References
 

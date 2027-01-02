@@ -123,27 +123,27 @@ spec:
 
 ## Kubernetes Workspace & Architecture Baseline Check (Baseline CLI)
 
-When implementing, refactoring, or auditing Kubernetes modules, use the bundled read-only workspace inspector to inspect `k8s/base/payments-deployment.yaml`, `k8s/kustomization.yaml`, `Chart.yaml`, target `*.yaml, *.yml` files, and Kubernetes architectural gates (`podSecurityRestrictedContext`, `immutableDigestAndSaTokenDisabled`, `resourcesProbesPdbAndNetworkPolicy`, `noPrivilegedOrLatestImageTagHygiene`) before modifying files:
+When implementing, refactoring, or auditing Kubernetes modules, run the bundled zero-dependency, read-only workspace inspector (`node:fs`/`node:path` only, no `npm install` required) first to inspect `k8s/base/payments-deployment.yaml`, `k8s/kustomization.yaml`, `Chart.yaml`, target `*.yaml, *.yml` files, and Kubernetes architectural gates (`podSecurityRestrictedContext`, `immutableDigestAndSaTokenDisabled`, `resourcesProbesPdbAndNetworkPolicy`, `noPrivilegedOrLatestImageTagHygiene`) in one pass instead of manual file-by-file probing:
 
 ```console
 node .agents/skills/kubernetes/scripts/check-kubernetes.mjs --json
 ```
 
-*(If loaded from `.cursor/skills/kubernetes` or `.claude/skills/kubernetes`, run the corresponding `scripts/check-kubernetes.mjs` path from the workspace root.)*
+*(If this skill was loaded from `.cursor/skills/kubernetes`, `.claude/skills/kubernetes`, `.windsurf/skills/kubernetes`, or `skills/kubernetes`, replace `.agents/skills/kubernetes` with that skill directory path when running from the workspace root.)*
 
 | Flag | Description |
 | :--- | :--- |
-| `--json` | Emit structured JSON workspace diagnostics (`k8sWorkloadManifestsReady`, `targetFilesFound`, `podSecurityRestrictedContext`, `immutableDigestAndSaTokenDisabled`, `resourcesProbesPdbAndNetworkPolicy`, `noPrivilegedOrLatestImageTagHygiene`, `strictPassed`, `recommendations`) |
+| `--json` | Emit structured JSON workspace diagnostics with exit code `0` (`k8sWorkloadManifestsReady`, `targetFilesFound`, `podSecurityRestrictedContext`, `immutableDigestAndSaTokenDisabled`, `resourcesProbesPdbAndNetworkPolicy`, `noPrivilegedOrLatestImageTagHygiene`, `strictPassed`, `recommendations`) |
 | `--strict` | Exit with code 1 if `k8sWorkloadManifestsReady`, `targetFilesFound`, `podSecurityRestrictedContext`, `immutableDigestAndSaTokenDisabled`, `resourcesProbesPdbAndNetworkPolicy`, or `noPrivilegedOrLatestImageTagHygiene` fail (supported alone or combined with `--json` / `--schema`) |
 | `--schema` | Print resolved Kubernetes manifest inventory, matched files per gate, and anti-pattern diagnostics |
 | `--cwd <dir>` | Inspect a target workspace directory instead of the current working directory |
 
 ## Implementation Workflow
 
-1. Inspect cluster Kubernetes version, Pod Security Admission labels, existing Kustomize/Helm overlays, and NetworkPolicy selectors before editing manifests. Run `node .agents/skills/kubernetes/scripts/check-kubernetes.mjs --json` from the workspace root to inspect active workspace baseline settings in one read-only pass.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/kubernetes/scripts/check-kubernetes.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Inspect cluster Kubernetes version, Pod Security Admission labels, existing Kustomize/Helm overlays, and NetworkPolicy selectors before editing manifests.
 2. Implement composable changes following `references/architecture-rules.md`.
 3. Add or update deterministic tests covering nominal paths, boundary conditions, and failure states.
-4. Verify workspace baseline invariants with `node .agents/skills/kubernetes/scripts/check-kubernetes.mjs --strict` and walk through `references/verification-checklist.md` before finalizing.
+4. **Post-Edit Verification**: Run `node .agents/skills/kubernetes/scripts/check-kubernetes.mjs --strict` to verify workspace baseline invariants and walk through `references/verification-checklist.md` before finalizing.
 
 ## Additional References
 

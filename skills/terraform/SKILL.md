@@ -185,27 +185,27 @@ output "state_kms_key_arn" {
 
 ## Terraform Workspace & Architecture Baseline Check (Baseline CLI)
 
-When implementing, refactoring, or auditing Terraform modules, use the bundled read-only workspace inspector to inspect `infra/terraform/modules/kms_s3_state/main.tf`, `main.tf`, `versions.tf`, target `*.tf` files, and Terraform architectural gates (`pinnedTerraformAndVariableValidation`, `kmsKeyRotationAndPreventDestroyBucket`, `tlsEnforcementPolicyAndCheckAssertion`, `noUnencryptedOrPublicTerraformStateBucketHygiene`) before modifying files:
+When implementing, refactoring, or auditing Terraform modules, run the bundled zero-dependency, read-only workspace inspector (`node:fs`/`node:path` only, no `npm install` required) first to inspect `infra/terraform/modules/kms_s3_state/main.tf`, `main.tf`, `versions.tf`, target `*.tf` files, and Terraform architectural gates (`pinnedTerraformAndVariableValidation`, `kmsKeyRotationAndPreventDestroyBucket`, `tlsEnforcementPolicyAndCheckAssertion`, `noUnencryptedOrPublicTerraformStateBucketHygiene`) in one pass instead of manual file-by-file probing:
 
 ```console
 node .agents/skills/terraform/scripts/check-terraform.mjs --json
 ```
 
-*(If loaded from `.cursor/skills/terraform` or `.claude/skills/terraform`, run the corresponding `scripts/check-terraform.mjs` path from the workspace root.)*
+*(If this skill was loaded from `.cursor/skills/terraform`, `.claude/skills/terraform`, `.windsurf/skills/terraform`, or `skills/terraform`, replace `.agents/skills/terraform` with that skill directory path when running from the workspace root.)*
 
 | Flag | Description |
 | :--- | :--- |
-| `--json` | Emit structured JSON workspace diagnostics (`terraformVersionAndLockReady`, `targetFilesFound`, `pinnedTerraformAndVariableValidation`, `kmsKeyRotationAndPreventDestroyBucket`, `tlsEnforcementPolicyAndCheckAssertion`, `noUnencryptedOrPublicTerraformStateBucketHygiene`, `strictPassed`, `recommendations`) |
+| `--json` | Emit structured JSON workspace diagnostics with exit code `0` (`terraformVersionAndLockReady`, `targetFilesFound`, `pinnedTerraformAndVariableValidation`, `kmsKeyRotationAndPreventDestroyBucket`, `tlsEnforcementPolicyAndCheckAssertion`, `noUnencryptedOrPublicTerraformStateBucketHygiene`, `strictPassed`, `recommendations`) |
 | `--strict` | Exit with code 1 if `terraformVersionAndLockReady`, `targetFilesFound`, `pinnedTerraformAndVariableValidation`, `kmsKeyRotationAndPreventDestroyBucket`, `tlsEnforcementPolicyAndCheckAssertion`, or `noUnencryptedOrPublicTerraformStateBucketHygiene` fail (supported alone or combined with `--json` / `--schema`) |
 | `--schema` | Print resolved Terraform manifest inventory, matched files per gate, and anti-pattern diagnostics |
 | `--cwd <dir>` | Inspect a target workspace directory instead of the current working directory |
 
 ## Implementation Workflow
 
-1. Inspect `terraform {}` version constraints, `.terraform.lock.hcl`, remote backend locking configuration, and existing module boundaries before modifying HCL. Run `node .agents/skills/terraform/scripts/check-terraform.mjs --json` from the workspace root to inspect active workspace baseline settings in one read-only pass.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/terraform/scripts/check-terraform.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Inspect `terraform {}` version constraints, `.terraform.lock.hcl`, remote backend locking configuration, and existing module boundaries before modifying HCL.
 2. Implement composable changes following `references/architecture-rules.md`.
 3. Add or update deterministic tests covering nominal paths, boundary conditions, and failure states.
-4. Verify workspace baseline invariants with `node .agents/skills/terraform/scripts/check-terraform.mjs --strict` and walk through `references/verification-checklist.md` before finalizing.
+4. **Post-Edit Verification**: Run `node .agents/skills/terraform/scripts/check-terraform.mjs --strict` to verify workspace baseline invariants and walk through `references/verification-checklist.md` before finalizing.
 
 ## Additional References
 
